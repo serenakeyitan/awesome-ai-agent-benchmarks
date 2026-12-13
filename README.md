@@ -1,6 +1,6 @@
 # Awesome AI Agent Benchmarks
 
-A curated, dimension-organized index of **52 benchmarks** for evaluating LLM-based AI agents — with **how to actually run each one**.
+A curated, dimension-organized index of **53 benchmarks** for evaluating LLM-based AI agents — with **how to actually run each one**.
 
 Evaluating AI agents is hard, and *running* the benchmarks is half the battle: each one has its own setup, and you bring your own agent. This list organizes the benchmarks that matter across **10 capability dimensions**, ranks them by influence tier, and — for every entry — tells you the setup, a run command, and how heavy it is to stand up. Start with a unified harness, pick a 🟢 light benchmark, and go.
 
@@ -21,7 +21,7 @@ Evaluating AI agents is hard, and *running* the benchmarks is half the battle: e
 - [Science & Research](#science--research) (4)
 - [Safety, Security & Robustness](#safety-security--robustness) (6)
 - [Cybersecurity (Offensive)](#cybersecurity-offensive) (4)
-- [General & Real-World Work](#general--real-world-work) (6)
+- [General & Real-World Work](#general--real-world-work) (7)
 
 ---
 
@@ -110,7 +110,7 @@ Every benchmark, ranked by **influence tier**, then by GitHub stars. Tier reflec
 | [OS-Harm](https://github.com/tml-epfl/os-harm) | Safety | Measures the safety of computer-use (GUI) agents across 15… | 🔴 heavy | 67 |
 | [BountyBench](https://github.com/cybench/BountyBench) | Cybersecurity | Grounds agent cyber capability in real money: 25 real syst… | 🔴 heavy | 9 |
 
-### Tier 3 — emerging / niche  (8)
+### Tier 3 — emerging / niche  (9)
 
 | Benchmark | Dimension | What it tests | Run | Stars |
 |---|---|---|---|---:|
@@ -122,6 +122,7 @@ Every benchmark, ranked by **influence tier**, then by GitHub stars. Tier reflec
 | [GAMA-Bench](https://github.com/CUHK-ARISE/GAMABench) | Multi-Agent | LLMs act as players in eight classical multi-agent game-th… | 🟢 light | 97 |
 | [MultiAgentBench (MARBLE)](https://github.com/MultiagentBench/MARBLE) | Multi-Agent | LLM agents must coordinate (and in some tasks compete) acr… | 🟢 light | 51 |
 | [Collab-Overcooked](https://github.com/YusaeMeow/Collab-Overcooked) | Multi-Agent | Two LLM agents must cooperate in an extended Overcooked-AI… | 🟢 light | 35 |
+| [Workgrade](https://github.com/WorkgradeAI/workgrade-benchmarks) | General | Follow the current approval and act on 15 changing work orders | 🟡 medium | 0 |
 
 <sub>`*` = star count is for the parent framework, not the benchmark alone. Run difficulty = setup/resource burden, not task hardness.</sub>
 
@@ -908,6 +909,20 @@ provider-specific YAML config required; see provider quick-start guides (gcp-vm,
 <sub>⚠️ Requires professional software licenses in sandbox; supports elastic batch scaling; multiple infrastructure options available</sub>
 
 [paper](https://arxiv.org/abs/2606.05405) · [code](https://github.com/rdi-berkeley/agents-last-exam) · [leaderboard](https://agents-last-exam.org/)
+
+### Workgrade · Changing instructions `T3` 🟡
+Choose the approval in force, compute the amount and take the correct action on 15 simulated jobs as the order, dates and status of records change · **5 conditions × 15 decisions**
+
+> A buyer who finds the right approval but orders three bags instead of four fails that job. The published text study scored 3,075 decisions. The Harbor version gives the agent a file and a terminal, so report those runs separately.
+
+**Run:** 🟡 medium · Harbor 0.28.0 + Docker · local reference check
+
+```bash
+harbor run -d workgrade/changing-instructions@3 -a oracle -e docker -n 1
+```
+<sub>The oracle checks the setup. Replace it with a configured agent to evaluate a model. Public practice tasks reuse the same 15 jobs.</sub>
+
+[technical report](https://github.com/WorkgradeAI/workgrade-benchmarks/tree/report-2026-12-v1.0/reports/2026-12) · [code](https://github.com/WorkgradeAI/workgrade-benchmarks/tree/main/integrations/harbor) · [results](https://workgrade.org/research/)
 
 ---
 
