@@ -1,6 +1,6 @@
 # Awesome AI Agent Benchmarks
 
-A curated, dimension-organized index of **52 benchmarks** for evaluating LLM-based AI agents — with **how to actually run each one**.
+A curated, dimension-organized index of **53 benchmarks** for evaluating LLM-based AI agents — with **how to actually run each one**.
 
 Evaluating AI agents is hard, and *running* the benchmarks is half the battle: each one has its own setup, and you bring your own agent. This list organizes the benchmarks that matter across **10 capability dimensions**, ranks them by influence tier, and — for every entry — tells you the setup, a run command, and how heavy it is to stand up. Start with a unified harness, pick a 🟢 light benchmark, and go.
 
@@ -15,7 +15,7 @@ Evaluating AI agents is hard, and *running* the benchmarks is half the battle: e
 - [Coding & Software Engineering](#coding--software-engineering) (8)
 - [Web Browsing & Navigation](#web-browsing--navigation) (7)
 - [Computer Use (GUI / OS)](#computer-use-gui--os) (4)
-- [Tool Use & Function Calling](#tool-use--function-calling) (5)
+- [Tool Use & Function Calling](#tool-use--function-calling) (6)
 - [Reasoning & Planning](#reasoning--planning) (4)
 - [Multi-Agent](#multi-agent) (4)
 - [Science & Research](#science--research) (4)
@@ -110,7 +110,7 @@ Every benchmark, ranked by **influence tier**, then by GitHub stars. Tier reflec
 | [OS-Harm](https://github.com/tml-epfl/os-harm) | Safety | Measures the safety of computer-use (GUI) agents across 15… | 🔴 heavy | 67 |
 | [BountyBench](https://github.com/cybench/BountyBench) | Cybersecurity | Grounds agent cyber capability in real money: 25 real syst… | 🔴 heavy | 9 |
 
-### Tier 3 — emerging / niche  (8)
+### Tier 3 — emerging / niche  (9)
 
 | Benchmark | Dimension | What it tests | Run | Stars |
 |---|---|---|---|---:|
@@ -122,6 +122,7 @@ Every benchmark, ranked by **influence tier**, then by GitHub stars. Tier reflec
 | [GAMA-Bench](https://github.com/CUHK-ARISE/GAMABench) | Multi-Agent | LLMs act as players in eight classical multi-agent game-th… | 🟢 light | 97 |
 | [MultiAgentBench (MARBLE)](https://github.com/MultiagentBench/MARBLE) | Multi-Agent | LLM agents must coordinate (and in some tasks compete) acr… | 🟢 light | 51 |
 | [Collab-Overcooked](https://github.com/YusaeMeow/Collab-Overcooked) | Multi-Agent | Two LLM agents must cooperate in an extended Overcooked-AI… | 🟢 light | 35 |
+| [AICC Bench](https://github.com/sunggukcha/aicc-bench) | Tool Use | Search only when needed and answer a caller in time | 🟢 light | 0 |
 
 <sub>`*` = star count is for the parent framework, not the benchmark alone. Run difficulty = setup/resource burden, not task hardness.</sub>
 
@@ -480,6 +481,24 @@ env ANTHROPIC_API_KEY=<key> OPENAI_API_KEY=<key> tool_sandbox --user GPT_4_o_202
 <sub>⚠️ Code executes directly on host (not containerized); requires specific API keys matching chosen agent/user models; results saved to data/result_summary.json</sub>
 
 [paper](https://arxiv.org/abs/2408.04682) · [code](https://github.com/apple/ToolSandbox)
+
+### AICC Bench `T3` 🟢
+Tests when a full-duplex voice assistant should search and whether it speaks the correct answer by each deadline. · **932 held-out calls**
+
+> The same question can require a new search or be answerable from evidence already retrieved. The scorer checks tool use and the timing of the spoken answer separately.
+
+**Run:** 🟢 light · offline scoring of saved runs · Python 3.11+ with the Hugging Face CLI
+
+```bash
+hf download sungguk/aicc-bench --repo-type dataset --include 'scripts/**' --local-dir aicc-bench
+cd aicc-bench/scripts
+python -m pip install -r requirements.txt
+cd analysis
+python -B score_runs.py --primary
+```
+<sub>⚠️ Rescoring uses no GPU or API key. Evaluating a new system requires a streaming adapter and audio. Check the dataset's non-commercial research terms and exclusions.</sub>
+
+[paper](https://arxiv.org/abs/2612.30293) · [code](https://huggingface.co/datasets/sungguk/aicc-bench/tree/main/scripts) · [data](https://huggingface.co/datasets/sungguk/aicc-bench) · [demo](https://sunggukcha.github.io/aicc-bench/)
 
 ---
 
